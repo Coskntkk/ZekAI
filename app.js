@@ -103,6 +103,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 })
             });
 
+            // ==========================================
+            // 🚨 SPECIFIC ERROR HANDLING (HTTP 429)
+            // If the default API key hits the rate limit, guide the user to provide their own key.
+            // ==========================================
+            if (response.status === 429) {
+                return "🚨 MİLLİ KOTA AŞILDI: Şu an merkez sunucularımızda yoğun bir siber trafik var (Hata 429). Beklememek için sağ üstteki çark (⚙️) ikonuna tıklayarak kendi ücretsiz OpenRouter API anahtarınızı sisteme tanımlayabilir ve siber vatan topraklarında kesintisiz sohbete devam edebilirsiniz!";
+            }
+
+            // General check for other HTTP errors (500, 401, 403 vb.)
             if (!response.ok) {
                 const errorData = await response.json();
                 return `Milli sunucu hatası (Kod: ${response.status}): ${errorData.error?.message || 'Bağlantı kurulamadı.'}`;
@@ -122,6 +131,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const text = userInput.value.trim();
         if (!text) return;
 
+        // ==========================================
+        // 🔒 DISABLE INPUTS DURING REQUEST
+        // Prevents users from spamming the "SOR" button while ZekAI is compiling the response.
+        // ==========================================
+        sendBtn.disabled = true;
+        userInput.disabled = true;
+        sendBtn.textContent = "DÜŞÜNÜYOR...";
+        sendBtn.style.opacity = "0.6"; // Visual cue for disabled state
+        sendBtn.style.cursor = "not-allowed";
+
         // Render user query and clear text field instantly
         appendMessage("user", text);
         userInput.value = "";
@@ -135,6 +154,19 @@ document.addEventListener("DOMContentLoaded", () => {
         // Mutate the loading bubble content to reflect the real response
         loadingMessage.textContent = aiResponse;
         scrollToBottom();
+
+        // ==========================================
+        // 🔓 RE-ENABLE INPUTS AFTER RESPONSE
+        // Restores the UI state back to normal once the network lifecycle ends.
+        // ==========================================
+        sendBtn.disabled = false;
+        userInput.disabled = false;
+        sendBtn.textContent = "SOR";
+        sendBtn.style.opacity = "1";
+        sendBtn.style.cursor = "pointer";
+
+        // Refocus on input automatically so the user can type immediately
+        userInput.focus();
     }
 
     // Event listeners to bridge user interactions with the send lifecycle

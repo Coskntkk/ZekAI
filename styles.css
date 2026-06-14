@@ -244,6 +244,12 @@ header {
     border-color: var(--primary-color);
 }
 
+.chat-input:disabled {
+    background-color: #0b0f19;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
 .chat-messages {
     flex: 1;
     padding: 1.5rem;
