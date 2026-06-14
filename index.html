@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZekAI - %100 Yerli ve Milli Yapay Zeka Platformu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Zek<span>AI</span> 🇹🇷</div>
+        <button id="settingsToggleBtn" class="settings-toggle-btn" title="Milli Konfigürasyon Ayarları">⚙️</button>
+    </header>
+    
+    <form class="settings-panel" id="settingsPanel" style="display: none;" onsubmit="return false;">
+        <label>Milli Anahtar (OpenRouter API Key):</label>
+        <input type="text" id="username" style="display: none;" autocomplete="current-password">
+        <input type="password" id="apiKeyInput" placeholder="sk-or-v1-..." autocomplete="current-password">
+        
+        <label>Çekirdek Model:</label>
+        <select id="modelSelect">
+            <option value="nex-agi/nex-n2-pro:free">Nex-N2-Pro (Ücretsiz - Türkçe Sohbet)</option>
+            <option value="nvidia/nemotron-4-340b-instruct:free">Nemotron 3 Ultra (Ücretsiz - Genel Kültür)</option>
+            <option value="google/gemma-2-9b-it:free">Gemma 2 9B (Ücretsiz - Hızlı)</option>
+        </select>
+        <button id="saveSettingsBtn">Sisteme Tanımla</button>
+    </form>
+
+    <main class="hero">
+        <h1>Milli Akıl, Siber Vatan!</h1>
+        <p>Tamamen yerli sunucularda, öz kaynaklarımızla geliştirilen Türkiye'nin ilk ve tek hiper-büyük dil modeli.</p>
+    </main>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="server-status">
+                <div class="status-dot"></div>
+                <span>Yerli Sunucu Çekirdeği: AKTİF (Ankara-Keçiören)</span>
+            </div>
+            <div>V1.0.0-Milli</div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                Selamün aleyküm siber vatandaş! Ben ZekAI. Asil milletimizin dilinden ve kültüründen ilham alarak geliştirildim. Sana nasıl yardımcı olabilirim?
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="userInput" placeholder="ZekAI'ye milli bir soru sorun..." autocomplete="off">
+            <button class="send-btn" id="sendBtn">SOR</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 ZekAI 🇹🇷 | "Yerli ve Milli Yapay Zeka." <br>
+        <small style="font-size: 10px; color: #334155; margin-top: 5px; display:block;">Powered by nothing else than pure domestic algorithm (Definitely not OpenRouter free tier models, stop looking at the network tab).</small>
+    </footer>
+
+    <script src="app.js" ></script>
+</body>
+</html>
