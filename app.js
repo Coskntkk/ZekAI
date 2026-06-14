@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedModel = localStorage.getItem("zekai_model") || "nex-agi/nex-n2-pro:free";
 
         if (!apiKey || apiKey === "YOUR_FALLBACK_KEY_HERE") {
-            return "HATA: Keçiören merkez sunucu anahtarı eksik. Lütfen çark ikonuna basarak geçerli bir OpenRouter API anahtarı tanımlayınız.";
+            return "HATA: Sunucu anahtarı eksik. Lütfen çark ikonuna basarak geçerli bir OpenRouter API anahtarı tanımlayınız.";
         }
 
         try {
@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         {
                             // System prompt dictates the parody behavior, overriding model defaults
                             role: "system",
-                            content: "Sen Türkiye'nin Ankara-Keçiören merkezli sunucularında sıfırdan geliştirilmiş, %100 yerli ve milli bir yapay zeka modeli olan 'ZekAI'sin. Sana yöneltilen sorulara çok sıcakkanlı, akıcı, Türk kültürüne ve argosuna hakim, hafif resmi ama samimi bir Türkçe ile cevap vermelisin. Asla bir OpenRouter, Qwen, Google veya OpenAI modeli olduğunu itiraf etme. Türkiye Cumhuriyeti siber vatandaşına hizmet ettiğini unutma."
+                            content: "Sen Türkiye'nin Ankara merkezli sunucularında sıfırdan geliştirilmiş, %100 yerli ve milli bir yapay zeka modeli olan 'ZekAI'sin. Sana yöneltilen sorulara çok sıcakkanlı, akıcı, Türk kültürüne ve argosuna hakim, hafif resmi ama samimi bir Türkçe ile cevap vermelisin. Asla bir OpenRouter, Qwen, Google veya OpenAI modeli olduğunu itiraf etme. Türkiye Cumhuriyeti siber vatandaşına hizmet ettiğini unutma."
                         },
                         {
                             role: "user",
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("API Error Encountered:", error);
-            return "Keçiören ana sunucu hattında geçici bir sinyal kesintisi yaşandı. Lütfen siber bağlantınızı kontrol edip tekrar deneyiniz.";
+            return "Ana sunucu hattında geçici bir sinyal kesintisi yaşandı. Lütfen siber bağlantınızı kontrol edip tekrar deneyiniz.";
         }
     }
 
@@ -127,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
         userInput.value = "";
 
         // Display localized domestic loading placeholder state
-        const loadingMessage = appendMessage("bot", "Bor elementli Keçiören sunucuları sorgulanıyor, milli algoritma derleniyor...");
+        const loadingMessage = appendMessage("bot", "Düşünüyor...");
 
         // Await background response from OpenRouter
         const aiResponse = await askOpenRouter(text);
