@@ -48,7 +48,9 @@ header {
     font-size: 1.5rem;
     cursor: pointer;
     color: var(--text-light);
-    transition: transform 0.3s ease, color 0.2s;
+    transition:
+        transform 0.3s ease,
+        color 0.2s;
     padding: 0.5rem;
     display: flex;
     align-items: center;
@@ -140,7 +142,7 @@ header {
     font-size: 1.2rem;
     color: #94a3b8;
     max-width: 600px;
-    margin: 0 auto ;
+    margin: 0 auto;
 }
 
 /* Chat Container */
@@ -292,6 +294,112 @@ footer {
 
 /* Panel Açılış Animasyonu */
 @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+    📱 MOBILE & RESPONSIVE RESPONSIVE STYLES
+    Optimizes the layout for iPhone 11/12 and other mobile screens
+========================================== */
+@media (max-width: 768px) {
+    body {
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 1. Header alanını mobilde olabildiğince ince tutuyoruz */
+    header {
+        padding: 0.6rem 1rem;
+        height: auto;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    /* 2. iPhone SE gibi küçük ekranlarda bu alanı tamamen gizleyebilir 
+       veya dikey yer kaplamasın diye minimuma indirebiliriz */
+    .hero {
+        padding: 0.5rem 1rem;
+        margin-bottom: 0;
+    }
+
+    .hero h1 {
+        font-size: 1.3rem;
+        margin-bottom: 0.2rem;
+    }
+
+    /* Açıklama yazısını mobilde gizleyerek chat alanına devasa yer açıyoruz */
+    .hero p {
+        display: none;
+    }
+
+    /* 3. Chat kutusunu flex-1 yaparak kalan tüm dikey boşluğa tamamen kilitliyoruz */
+    .chat-container {
+        flex: 1;
+        width: 95%;
+        margin: 0.5rem auto;
+
+        /* Sabit px veya vh değerlerini sıfırlıyoruz ki flex-1 işini yapsın */
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+    }
+
+    /* Chat içindeki mesaj alanını daraltıyoruz */
+    .chat-messages {
+        padding: 0.8rem;
+        gap: 0.6rem;
+    }
+
+    .message {
+        max-width: 85%;
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+    }
+
+    /* Ayarlar panelini dikeyde çok sıkıştırmasın diye ince tutuyoruz */
+    .settings-panel {
+        flex-direction: column;
+        gap: 0.4rem;
+        padding: 0.8rem;
+    }
+
+    .settings-panel input,
+    .settings-panel select,
+    .settings-panel button {
+        width: 100% !important;
+        height: 35px;
+    }
+
+    /* 4. Input alanını tamamen görünür kılmak için sabitleme */
+    .chat-input-area {
+        padding: 0.6rem;
+        background-color: #111827;
+    }
+
+    .chat-input {
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    /* Footer alanını ekranda yer yemesini engellemek için mobilde küçültüyoruz */
+    footer {
+        padding: 0.5rem;
+        font-size: 0.7rem;
+    }
+    footer br,
+    footer small {
+        display: none; /* Mobilde alt detayları gizleyerek dikey alan kazanıyoruz */
+    }
 }
